@@ -37,6 +37,7 @@ let professores =[
 
 server.get('/professores', (req, res) =>{
     return res.json(professores)
+    console.log("GET :: /professores/:id", professor)
 })
 
 // Lista os professores de determinado Id
@@ -46,6 +47,7 @@ server.get('/professores/:id', (req, res) =>{
     const professor = professores.find(item => item.id === id)
     const status = professor ? 200 : 404;
     
+
     return res.status(status).json(professor)
 })
 
